@@ -1,0 +1,760 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#0b0b0d" />
+  <title>Summer Money OS</title>
+  <style>
+    :root {
+      --bg: #0b0b0d;
+      --panel: rgba(255, 255, 255, 0.08);
+      --panel-strong: rgba(255, 255, 255, 0.13);
+      --card: rgba(255, 255, 255, 0.10);
+      --text: #f5f5f7;
+      --muted: #a1a1a6;
+      --line: rgba(255,255,255,0.14);
+      --white: #ffffff;
+      --black: #000000;
+      --good: #f5f5f7;
+      --bad: #d1d1d6;
+      --shadow: 0 24px 70px rgba(0,0,0,0.35);
+      --radius: 26px;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "Segoe UI", sans-serif;
+      background:
+        radial-gradient(circle at top left, rgba(255,255,255,0.16), transparent 32%),
+        radial-gradient(circle at bottom right, rgba(255,255,255,0.10), transparent 28%),
+        linear-gradient(145deg, #050506 0%, #121216 50%, #1d1d22 100%);
+      color: var(--text);
+      padding: 18px;
+    }
+
+    .app {
+      max-width: 560px;
+      margin: 0 auto;
+      padding-bottom: 30px;
+    }
+
+    .hero {
+      padding: 22px 2px 10px;
+    }
+
+    .eyebrow {
+      color: var(--muted);
+      font-size: 13px;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      font-weight: 700;
+    }
+
+    h1, h2, h3, p { margin: 0; }
+
+    h1 {
+      font-size: 40px;
+      line-height: 0.96;
+      letter-spacing: -1.8px;
+      margin-top: 8px;
+      font-weight: 850;
+    }
+
+    h2 {
+      font-size: 20px;
+      letter-spacing: -0.4px;
+      font-weight: 800;
+    }
+
+    .subtitle {
+      color: var(--muted);
+      margin-top: 10px;
+      font-size: 15px;
+      line-height: 1.4;
+      max-width: 430px;
+    }
+
+    .glass {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      backdrop-filter: blur(22px);
+      -webkit-backdrop-filter: blur(22px);
+    }
+
+    .card {
+      padding: 18px;
+      margin-top: 14px;
+    }
+
+    .top-card {
+      padding: 20px;
+      margin-top: 18px;
+      background: linear-gradient(180deg, rgba(255,255,255,0.16), rgba(255,255,255,0.07));
+    }
+
+    .big-number {
+      font-size: 44px;
+      letter-spacing: -2px;
+      font-weight: 900;
+      margin-top: 8px;
+    }
+
+    .small {
+      font-size: 13px;
+      color: var(--muted);
+      line-height: 1.4;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.07);
+      border: 1px solid var(--line);
+      border-radius: 21px;
+      padding: 14px;
+    }
+
+    .label {
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 650;
+    }
+
+    .value {
+      font-size: 24px;
+      font-weight: 850;
+      letter-spacing: -0.8px;
+      margin-top: 5px;
+    }
+
+    .section-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .pill {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 28px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.10);
+      border: 1px solid var(--line);
+      font-size: 12px;
+      color: var(--text);
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    input, select, textarea, button {
+      width: 100%;
+      border-radius: 17px;
+      border: 1px solid var(--line);
+      font-size: 16px;
+      font-family: inherit;
+      outline: none;
+    }
+
+    input, select, textarea {
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      padding: 14px 15px;
+      margin-top: 9px;
+    }
+
+    select option {
+      background: #161618;
+      color: #fff;
+    }
+
+    input::placeholder, textarea::placeholder {
+      color: rgba(255,255,255,0.38);
+    }
+
+    label {
+      display: block;
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--muted);
+      font-weight: 700;
+      letter-spacing: 0.02em;
+    }
+
+    button {
+      border: none;
+      background: #f5f5f7;
+      color: #050506;
+      font-weight: 850;
+      padding: 14px 16px;
+      margin-top: 11px;
+      cursor: pointer;
+      transition: transform 0.12s ease, opacity 0.12s ease;
+    }
+
+    button:active {
+      transform: scale(0.985);
+      opacity: 0.84;
+    }
+
+    button.secondary {
+      background: rgba(255,255,255,0.09);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    button.danger {
+      background: rgba(255,255,255,0.05);
+      color: #f5f5f7;
+      border: 1px solid rgba(255,255,255,0.16);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .progress-wrap {
+      margin-top: 12px;
+      background: rgba(255,255,255,0.10);
+      border-radius: 999px;
+      height: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,0.09);
+    }
+
+    .progress-bar {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fff, #9f9fa5);
+      border-radius: 999px;
+      transition: width 0.28s ease;
+    }
+
+    .transaction {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 10px;
+      padding: 13px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.09);
+    }
+
+    .transaction:last-child { border-bottom: none; }
+
+    .transaction-title {
+      font-size: 15px;
+      font-weight: 800;
+      margin-bottom: 4px;
+    }
+
+    .amount {
+      text-align: right;
+      font-size: 15px;
+      font-weight: 850;
+      white-space: nowrap;
+    }
+
+    .positive { color: #ffffff; }
+    .negative { color: #bdbdc2; }
+
+    .actions {
+      display: flex;
+      gap: 7px;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+
+    .mini-btn {
+      width: auto;
+      padding: 7px 10px;
+      margin-top: 0;
+      font-size: 12px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.08);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+
+    .split-box {
+      margin-top: 12px;
+      display: grid;
+      gap: 8px;
+    }
+
+    .split-line {
+      display: flex;
+      justify-content: space-between;
+      padding: 11px 12px;
+      border-radius: 16px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.10);
+      font-size: 14px;
+    }
+
+    .empty {
+      text-align: center;
+      padding: 24px 12px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    .footer {
+      text-align: center;
+      color: rgba(255,255,255,0.38);
+      font-size: 12px;
+      margin: 20px 0;
+    }
+
+    .notice {
+      margin-top: 10px;
+      padding: 12px;
+      border-radius: 18px;
+      background: rgba(255,255,255,0.07);
+      border: 1px solid rgba(255,255,255,0.10);
+    }
+
+    @media (max-width: 380px) {
+      body { padding: 12px; }
+      h1 { font-size: 35px; }
+      .big-number { font-size: 38px; }
+      .grid, .row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section class="hero">
+      <div class="eyebrow">Summer 2026</div>
+      <h1>Money OS</h1>
+      <p class="subtitle">Debt first. Car next. Cash cushion after. Every dollar gets a job.</p>
+    </section>
+
+    <section class="glass top-card">
+      <div class="label">TOTAL STACKED</div>
+      <div class="big-number" id="totalSaved">$0</div>
+      <div class="progress-wrap"><div class="progress-bar" id="goalProgress"></div></div>
+      <div class="section-head" style="margin-top:12px; margin-bottom:0;">
+        <span class="small" id="goalText">$0 of $10,000 goal</span>
+        <span class="pill" id="goalPercent">0%</span>
+      </div>
+    </section>
+
+    <section class="glass card">
+      <div class="section-head">
+        <h2>Command Center</h2>
+        <span class="pill" id="statusPill">On Track</span>
+      </div>
+      <div class="grid">
+        <div class="stat">
+          <div class="label">Available Cash</div>
+          <div class="value" id="netCash">$0</div>
+        </div>
+        <div class="stat">
+          <div class="label">Income Logged</div>
+          <div class="value" id="incomeLogged">$0</div>
+        </div>
+        <div class="stat">
+          <div class="label">Parents Debt Left</div>
+          <div class="value" id="debtLeft">$1,800</div>
+        </div>
+        <div class="stat">
+          <div class="label">Car Fund</div>
+          <div class="value" id="carFund">$0</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="glass card">
+      <div class="section-head">
+        <h2>Edit Goals</h2>
+        <span class="pill">Editable</span>
+      </div>
+      <div class="row">
+        <div>
+          <label>Savings Goal</label>
+          <input type="number" id="savingsGoal" inputmode="decimal" min="0" step="0.01" />
+        </div>
+        <div>
+          <label>Parents Debt</label>
+          <input type="number" id="parentsDebt" inputmode="decimal" min="0" step="0.01" />
+        </div>
+      </div>
+      <label>Car Fund Goal</label>
+      <input type="number" id="carGoal" inputmode="decimal" min="0" step="0.01" />
+      <button onclick="saveGoals()">Save Goals</button>
+      <div class="notice small">Tip: keep the savings goal realistic but uncomfortable. The car fund can include title, registration, insurance startup, and repairs.</div>
+    </section>
+
+    <section class="glass card">
+      <div class="section-head">
+        <h2 id="formTitle">Add Transaction</h2>
+        <span class="pill" id="editModePill">New</span>
+      </div>
+      <input type="hidden" id="editId" />
+      <label>Type</label>
+      <select id="type">
+        <option value="income">Income</option>
+        <option value="expense">Expense</option>
+        <option value="savings">Move to Savings</option>
+        <option value="debt">Debt Payment</option>
+        <option value="car">Move to Car Fund</option>
+      </select>
+      <div class="row">
+        <div>
+          <label>Amount</label>
+          <input type="number" id="amount" inputmode="decimal" min="0" step="0.01" placeholder="0.00" />
+        </div>
+        <div>
+          <label>Date</label>
+          <input type="date" id="date" />
+        </div>
+      </div>
+      <label>Note</label>
+      <input type="text" id="note" maxlength="60" placeholder="Restaurant check, gas, parents, car fund" />
+      <button onclick="saveTransaction()" id="saveTransactionBtn">Add Transaction</button>
+      <button class="secondary" onclick="clearForm()">Clear</button>
+    </section>
+
+    <section class="glass card">
+      <div class="section-head">
+        <h2>Paycheck Split</h2>
+        <span class="pill">75 / 15 / 10</span>
+      </div>
+      <label>Paycheck Amount</label>
+      <input type="number" id="paycheckAmount" inputmode="decimal" min="0" step="0.01" placeholder="Enter paycheck" />
+      <button onclick="calculateSplit()">Calculate Split</button>
+      <div id="splitResult" class="split-box"></div>
+    </section>
+
+    <section class="glass card">
+      <div class="section-head">
+        <h2>Recent Activity</h2>
+        <span class="pill" id="transactionCount">0 items</span>
+      </div>
+      <div id="transactions"></div>
+    </section>
+
+    <section class="glass card">
+      <div class="section-head">
+        <h2>Backup</h2>
+        <span class="pill">Local Save</span>
+      </div>
+      <p class="small">Your data saves on this phone/browser only. Export a backup into Notes once a week so you never lose the scoreboard.</p>
+      <button class="secondary" onclick="exportData()">Copy Backup</button>
+      <button class="secondary" onclick="importData()">Paste Backup Import</button>
+      <button class="danger" onclick="resetData()">Reset Everything</button>
+    </section>
+
+    <div class="footer">Boring now. Free later.</div>
+  </div>
+
+  <script>
+    const defaultData = {
+      version: 2,
+      goals: { savingsGoal: 10000, parentsDebt: 1800, carGoal: 5000 },
+      transactions: []
+    };
+
+    let data = loadData();
+
+    function loadData() {
+      try {
+        const saved = localStorage.getItem('moneyOS');
+        if (!saved) return structuredCloneSafe(defaultData);
+        const parsed = JSON.parse(saved);
+        return validateData(parsed);
+      } catch (error) {
+        alert('Saved data had an issue, so the app loaded a clean version. Use Import Backup if needed.');
+        return structuredCloneSafe(defaultData);
+      }
+    }
+
+    function structuredCloneSafe(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function validateData(input) {
+      const clean = structuredCloneSafe(defaultData);
+      if (input && typeof input === 'object') {
+        clean.goals.savingsGoal = positiveNumber(input.goals?.savingsGoal, 10000);
+        clean.goals.parentsDebt = positiveNumber(input.goals?.parentsDebt, 1800);
+        clean.goals.carGoal = positiveNumber(input.goals?.carGoal, 5000);
+        clean.transactions = Array.isArray(input.transactions)
+          ? input.transactions.filter(isValidTransaction).map(normalizeTransaction)
+          : [];
+      }
+      return clean;
+    }
+
+    function positiveNumber(value, fallback = 0) {
+      const n = Number(value);
+      return Number.isFinite(n) && n >= 0 ? Math.round(n * 100) / 100 : fallback;
+    }
+
+    function isValidTransaction(t) {
+      return t && ['income', 'expense', 'savings', 'debt', 'car'].includes(t.type) && positiveNumber(t.amount, 0) > 0;
+    }
+
+    function normalizeTransaction(t) {
+      return {
+        id: t.id || Date.now() + Math.random(),
+        type: t.type,
+        amount: positiveNumber(t.amount, 0),
+        note: String(t.note || t.type).slice(0, 60),
+        date: validDate(t.date) ? t.date : todayISO()
+      };
+    }
+
+    function validDate(value) {
+      return /^\d{4}-\d{2}-\d{2}$/.test(String(value || ''));
+    }
+
+    function todayISO() {
+      const d = new Date();
+      const offset = d.getTimezoneOffset();
+      const local = new Date(d.getTime() - offset * 60000);
+      return local.toISOString().slice(0, 10);
+    }
+
+    function money(n) {
+      return '$' + Number(n || 0).toLocaleString(undefined, {
+        minimumFractionDigits: Number(n) % 1 ? 2 : 0,
+        maximumFractionDigits: 2
+      });
+    }
+
+    function saveData() {
+      try {
+        localStorage.setItem('moneyOS', JSON.stringify(data));
+      } catch (error) {
+        alert('Storage failed. Export your backup and clear browser storage if this keeps happening.');
+      }
+      render();
+    }
+
+    function saveGoals() {
+      data.goals.savingsGoal = positiveNumber(document.getElementById('savingsGoal').value, data.goals.savingsGoal);
+      data.goals.parentsDebt = positiveNumber(document.getElementById('parentsDebt').value, data.goals.parentsDebt);
+      data.goals.carGoal = positiveNumber(document.getElementById('carGoal').value, data.goals.carGoal);
+      saveData();
+    }
+
+    function saveTransaction() {
+      const editId = document.getElementById('editId').value;
+      const type = document.getElementById('type').value;
+      const amount = positiveNumber(document.getElementById('amount').value, 0);
+      const note = document.getElementById('note').value.trim().slice(0, 60);
+      const date = document.getElementById('date').value || todayISO();
+
+      if (!amount || amount <= 0) return alert('Enter a real amount.');
+      if (!validDate(date)) return alert('Use a valid date.');
+
+      const transaction = {
+        id: editId || String(Date.now()),
+        type,
+        amount,
+        note: note || labelForType(type),
+        date
+      };
+
+      if (editId) {
+        data.transactions = data.transactions.map(t => String(t.id) === String(editId) ? transaction : t);
+      } else {
+        data.transactions.unshift(transaction);
+      }
+
+      clearForm(false);
+      saveData();
+    }
+
+    function labelForType(type) {
+      const labels = {
+        income: 'Income',
+        expense: 'Expense',
+        savings: 'Savings',
+        debt: 'Debt Payment',
+        car: 'Car Fund'
+      };
+      return labels[type] || 'Transaction';
+    }
+
+    function clearForm(shouldRender = true) {
+      document.getElementById('editId').value = '';
+      document.getElementById('type').value = 'income';
+      document.getElementById('amount').value = '';
+      document.getElementById('note').value = '';
+      document.getElementById('date').value = todayISO();
+      document.getElementById('formTitle').textContent = 'Add Transaction';
+      document.getElementById('editModePill').textContent = 'New';
+      document.getElementById('saveTransactionBtn').textContent = 'Add Transaction';
+      if (shouldRender) render();
+    }
+
+    function editTransaction(id) {
+      const t = data.transactions.find(item => String(item.id) === String(id));
+      if (!t) return alert('Transaction not found.');
+      document.getElementById('editId').value = t.id;
+      document.getElementById('type').value = t.type;
+      document.getElementById('amount').value = t.amount;
+      document.getElementById('note').value = t.note;
+      document.getElementById('date').value = t.date;
+      document.getElementById('formTitle').textContent = 'Edit Transaction';
+      document.getElementById('editModePill').textContent = 'Editing';
+      document.getElementById('saveTransactionBtn').textContent = 'Save Changes';
+      window.scrollTo({ top: document.getElementById('formTitle').offsetTop - 30, behavior: 'smooth' });
+    }
+
+    function deleteTransaction(id) {
+      if (!confirm('Delete this transaction?')) return;
+      data.transactions = data.transactions.filter(t => String(t.id) !== String(id));
+      saveData();
+    }
+
+    function totals() {
+      return data.transactions.reduce((acc, t) => {
+        if (t.type === 'income') acc.income += t.amount;
+        if (t.type === 'expense') acc.expenses += t.amount;
+        if (t.type === 'savings') acc.savings += t.amount;
+        if (t.type === 'debt') acc.debtPaid += t.amount;
+        if (t.type === 'car') acc.car += t.amount;
+        return acc;
+      }, { income: 0, expenses: 0, savings: 0, debtPaid: 0, car: 0 });
+    }
+
+    function calculateSplit() {
+      const amount = positiveNumber(document.getElementById('paycheckAmount').value, 0);
+      if (!amount || amount <= 0) return alert('Enter your paycheck amount.');
+
+      const save = amount * 0.75;
+      const spend = amount * 0.15;
+      const buffer = amount * 0.10;
+
+      document.getElementById('splitResult').innerHTML = `
+        <div class="split-line"><span>Save / Goals</span><strong>${money(save)}</strong></div>
+        <div class="split-line"><span>Spending Cap</span><strong>${money(spend)}</strong></div>
+        <div class="split-line"><span>Buffer</span><strong>${money(buffer)}</strong></div>
+      `;
+    }
+
+    async function exportData() {
+      const text = JSON.stringify(data, null, 2);
+      try {
+        await navigator.clipboard.writeText(text);
+        alert('Backup copied. Paste it into Notes.');
+      } catch (error) {
+        prompt('Copy this backup manually:', text);
+      }
+    }
+
+    function importData() {
+      const pasted = prompt('Paste your backup JSON here:');
+      if (!pasted) return;
+      try {
+        const imported = validateData(JSON.parse(pasted));
+        data = imported;
+        saveData();
+        alert('Backup imported.');
+      } catch (error) {
+        alert('That backup could not be imported. Make sure you pasted the full JSON.');
+      }
+    }
+
+    function resetData() {
+      if (!confirm('This deletes everything on this phone/browser. Export a backup first if you care.')) return;
+      data = structuredCloneSafe(defaultData);
+      saveData();
+      clearForm();
+    }
+
+    function formatDate(iso) {
+      try {
+        const [y, m, d] = iso.split('-').map(Number);
+        return new Date(y, m - 1, d).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
+      } catch {
+        return iso;
+      }
+    }
+
+    function render() {
+      data = validateData(data);
+      const t = totals();
+      const totalSaved = t.savings + t.car;
+      const netCash = t.income - t.expenses - t.savings - t.debtPaid - t.car;
+      const debtLeft = Math.max(data.goals.parentsDebt - t.debtPaid, 0);
+      const progress = data.goals.savingsGoal ? Math.min((totalSaved / data.goals.savingsGoal) * 100, 100) : 0;
+      const progressRounded = Math.round(progress);
+
+      document.getElementById('totalSaved').textContent = money(totalSaved);
+      document.getElementById('netCash').textContent = money(netCash);
+      document.getElementById('incomeLogged').textContent = money(t.income);
+      document.getElementById('debtLeft').textContent = money(debtLeft);
+      document.getElementById('carFund').textContent = money(t.car);
+      document.getElementById('goalText').textContent = `${money(totalSaved)} of ${money(data.goals.savingsGoal)} goal`;
+      document.getElementById('goalProgress').style.width = progress + '%';
+      document.getElementById('goalPercent').textContent = progressRounded + '%';
+      document.getElementById('statusPill').textContent = debtLeft === 0 ? 'Debt Cleared' : 'Locked In';
+      document.getElementById('transactionCount').textContent = `${data.transactions.length} item${data.transactions.length === 1 ? '' : 's'}`;
+
+      document.getElementById('savingsGoal').value = data.goals.savingsGoal;
+      document.getElementById('parentsDebt').value = data.goals.parentsDebt;
+      document.getElementById('carGoal').value = data.goals.carGoal;
+      if (!document.getElementById('date').value) document.getElementById('date').value = todayISO();
+
+      const list = document.getElementById('transactions');
+      if (!data.transactions.length) {
+        list.innerHTML = '<div class="empty">No transactions yet. Log the first paycheck and start the scoreboard.</div>';
+        return;
+      }
+
+      list.innerHTML = data.transactions.map(t => {
+        const isIncome = t.type === 'income';
+        const sign = isIncome ? '+' : '-';
+        const cls = isIncome ? 'positive' : 'negative';
+        return `
+          <div class="transaction">
+            <div>
+              <div class="transaction-title">${escapeHTML(t.note)}</div>
+              <div class="small">${formatDate(t.date)} · ${labelForType(t.type)}</div>
+              <div class="actions">
+                <button class="mini-btn" onclick="editTransaction('${t.id}')">Edit</button>
+                <button class="mini-btn" onclick="deleteTransaction('${t.id}')">Delete</button>
+              </div>
+            </div>
+            <div class="amount ${cls}">${sign}${money(t.amount)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function escapeHTML(str) {
+      return String(str)
+        .replaceAll('&', '&amp;')
+        .replaceAll('<', '&lt;')
+        .replaceAll('>', '&gt;')
+        .replaceAll('"', '&quot;')
+        .replaceAll("'", '&#039;');
+    }
+
+    clearForm(false);
+    render();
+  </script>
+</body>
+</html>
